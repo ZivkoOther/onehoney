@@ -1,77 +1,48 @@
-# Deacon Griffiths Photography Website
+# Deacon Griffiths — Photography Portfolio
 
-A simple static photography portfolio website made with HTML, CSS and JavaScript.
+A clean, single-page portfolio site for events, weddings, and portraiture.
 
-## Files
+## Structure
 
-- `index.html` — the actual website
-- `styles.css` — all visual styling
-- `script.js` — navigation, gallery filters and lightbox
-- `images/` — put your photography here
+```
+portfolio/
+├── index.html
+├── styles.css
+├── images/          ← put your photographs here
+└── README.md
+```
 
-## Adding your photos
+## Adding photographs
 
-Put your images inside the `images` folder.
+1. Drop your image files into the `images/` folder  
+   (`.jpg`, `.jpeg`, `.png`, or `.webp`)
 
-The website currently expects:
+2. Open `index.html` and find the `imageFiles` array near the bottom:
 
-- `hero.jpg` — large hero image
-- `about.jpg` — photo for the About section
-- `photo-01.jpg`
-- `photo-02.jpg`
-- `photo-03.jpg`
-- `photo-04.jpg`
-- `photo-05.jpg`
-- `photo-06.jpg`
+```js
+const imageFiles = [
+  // "wedding-01.jpg",
+  // "event-reception.jpg",
+  // "portrait-studio.jpg",
+];
+```
 
-You can use different filenames, but then change the corresponding `src="images/..."` in `index.html`.
+3. Add the exact filenames of your photos:
 
-To add another gallery image, copy one of the `<figure class="gallery-item">...</figure>` blocks and change:
+```js
+const imageFiles = [
+  "wedding-01.jpg",
+  "event-reception.jpg",
+  "portrait-studio.jpg",
+];
+```
 
-1. The image filename
-2. The `alt` text
-3. `data-category`
-4. The caption
+4. Save and open `index.html` in a browser.
 
-Valid categories are:
-- portraits
-- events
-- landscapes
-- couples
-- automotive
-- creative
+The gallery will display them in a responsive grid. Clicking an image opens a simple lightbox with keyboard navigation (← → Esc).
 
-## GitHub Pages
+## Notes
 
-1. Create a GitHub repository.
-2. Upload `index.html`, `styles.css`, `script.js`, and the entire `images` folder.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select your main branch and `/ (root)`.
-6. Save.
-
-GitHub will give you a public website address.
-
-## Changing contact details
-
-The current contact details are already set to:
-
-WhatsApp: 067 362 7275
-Email: deacongriffiths09@gmail.com
-Instagram: @zivko.09
-
-The WhatsApp button opens a chat with a pre-written enquiry message.
-
-## Pricing
-
-The current prices are:
-
-Quick Session — R250
-Full Session — R500
-Event Flat Rate — R1,500 up to 3 hours
-Event Hourly — R500/hour, maximum 8 hours
-Additional edited photos — R30 each
-
-The pricing note also explains that extra costs may apply for things such as film, specialised locations, travel outside the agreed area, permits or other third-party costs.
-
-Edit the package text directly in `index.html` if your prices or services change.
+- No build step required — pure HTML, CSS, and a little JavaScript.
+- The design is intentionally restrained: warm off-white background, serif headings, minimal chrome.
+- Update the contact email in the Contact section if needed.
